@@ -13,13 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Recover the supplied HTML asset
-        run: |
-          mkdir -p app/src/main/assets
-          unzip -q dokan_hisab_android_project.zip -d /tmp/dokan-project
-          asset="$(find /tmp/dokan-project -path '*/app/src/main/assets/index.html' -print -quit)"
-          test -n "$asset"
-          cp "$asset" app/src/main/assets/index.html
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,6 +21,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
