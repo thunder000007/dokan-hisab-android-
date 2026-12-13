@@ -13,6 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Recover the supplied HTML asset
+        run: |
+          mkdir -p app/src/main/assets
+          unzip -q dokan_hisab_android_project.zip -d /tmp/dokan-project
+          asset="$(find /tmp/dokan-project -path '*/app/src/main/assets/index.html' -print -quit)"
+          test -n "$asset"
+          cp "$asset" app/src/main/assets/index.html
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
